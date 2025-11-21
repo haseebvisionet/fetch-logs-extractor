@@ -1,0 +1,12 @@
+[
+  {
+    "pattern": "fetchAPI (?P<api_url>https?://[^\\s]+) (?P<request_data>\\{(?:[^{}]|\\{[^}]*\\})*\\}) (?P<response_data>undefined|\\w+) (?P<duration>\\d+\\.\\d+) (?P<cookies>\\{(?:[^{}]|\\{[^}]*\\})*\\})",
+    "description": "CORRECTED: Full regex for simple fetchAPI logs (Affirm type)",
+    "created_at": 1732147200
+  },
+  {
+    "pattern": "fetchAPI (?P<api_url>https?://[^\\s]+) (?P<request_data>\\{.*?\\}) (?P<response_data>\\{.*?\\}) (?P<duration>\\d+\\.\\d+) (?P<cookies>\\{.*?\\})",
+    "description": "CORRECTED: Full regex for complex Commerce API logs with complete response data",
+    "created_at": 1763695127.4746728
+  }
+]
