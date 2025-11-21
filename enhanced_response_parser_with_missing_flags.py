@@ -123,6 +123,7 @@ class EnhancedFetchAPIResponseParser:
     
     def _identify_api_type(self, api_url: str) -> str:
         """Identify API type based on URL patterns"""
+        # Specific API endpoints
         if 'GetCardPaymentAcceptPoint' in api_url:
             return 'GetCardPaymentAcceptPoint'
         elif 'GetStateProvinces' in api_url:
@@ -133,12 +134,52 @@ class EnhancedFetchAPIResponseParser:
             return 'GetActivePrices'
         elif 'MFIATPInventoryDynamic' in api_url:
             return 'MFIATPInventoryDynamic'
+        elif 'RetrieveCardPaymentAcceptResult' in api_url:
+            return 'RetrieveCardPaymentAcceptResult'
+        elif 'GetCategoryPaths' in api_url:
+            return 'GetCategoryPaths'
+        elif 'GetByIds' in api_url:
+            return 'GetProductsByIds'
+        elif 'GetSalesOrderDetailsByTransactionId' in api_url:
+            return 'GetSalesOrderDetails'
+        elif 'MFIUpdateConfirmationPageStatus' in api_url:
+            return 'MFIUpdateConfirmationPageStatus'
+        elif 'MFIEmailSubscription' in api_url:
+            return 'MFIEmailSubscription'
+        
+        # External service APIs
         elif 'affirm.com' in api_url:
             return 'AffirmPromoAPI'
         elif 'atlas.microsoft.com' in api_url:
             return 'MicrosoftMapsAPI'
         elif 'unbxd.io' in api_url:
             return 'UnbxdRecommendationAPI'
+        
+        # Dynamics 365 Commerce API categories
+        elif '/Commerce/Carts(' in api_url and '/Checkout' in api_url:
+            return 'CartCheckout'
+        elif '/Commerce/Carts(' in api_url and '/Copy' in api_url:
+            return 'CartCopy'
+        elif '/Commerce/Carts(' in api_url and '/UpdateCartLines' in api_url:
+            return 'CartUpdateLines'
+        elif '/Commerce/Carts(' in api_url and '/AddCartLines' in api_url:
+            return 'CartAddLines'
+        elif '/Commerce/Carts(' in api_url and '/RemoveCartLines' in api_url:
+            return 'CartRemoveLines'
+        elif '/Commerce/Carts(' in api_url and '/UpdateLineDeliverySpecifications' in api_url:
+            return 'CartUpdateDelivery'
+        elif '/Commerce/Carts(' in api_url and '/RemoveDiscountCodes' in api_url:
+            return 'CartRemoveDiscounts'
+        elif '/Commerce/Carts(' in api_url and api_url.endswith(')?api-version=7.3'):
+            return 'CartGetDetails'
+        elif '/Commerce/Carts(' in api_url:
+            return 'CartOperations'
+        
+        # Generic Commerce API fallbacks
+        elif 'retail.dynamics.com/Commerce' in api_url:
+            return 'DynamicsCommerceAPI'
+        
+        # If still no match found
         else:
             return 'UnknownAPI'
     
