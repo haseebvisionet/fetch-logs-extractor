@@ -1,7 +1,0 @@
-[
-  {
-    "regex": "fetchAPI (?P<api_url>https?://\\S+) (?P<request_data>\\{.+?\\}) (?P<response_data>\\w+|undefined) (?P<duration>\\d+\\.\\d+) (?P<cookies>\\{.+?\\})",
-    "description": "Matches fetchAPI logs with api_url, request_data, response_data, duration, and cookies",
-    "created_at": 1732086000
-  }
-]
